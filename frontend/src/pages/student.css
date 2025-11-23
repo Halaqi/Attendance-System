@@ -1,0 +1,229 @@
+/* ----------- GENERAL LAYOUT ----------- */
+.student-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Loading/Error */
+.loading,
+.error,
+.verified {
+  text-align: center;
+  font-size: 18px;
+}
+
+.error {
+  color: #ff3d3d;
+  font-weight: bold;
+}
+
+.verified {
+  color: #2ecc71;
+  font-weight: bold;
+}
+
+/* ----------- SUBJECT LIST ----------- */
+
+.subjects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Subject card */
+.subject-card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  transition: 0.2s;
+}
+
+.subject-card:hover {
+  transform: translateY(-3px);
+}
+
+.subject-info h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.subject-info p {
+  margin: 4px 0;
+  font-size: 15px;
+}
+
+/* Join button */
+.join-btn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.join-btn:hover {
+  background: #217dbb;
+}
+
+/* ----------- MODAL ----------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+/* Modal box */
+.modal-box {
+  width: 100%;
+  max-width: 360px;
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Video */
+#cam {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: black;
+  margin-bottom: 12px;
+}
+
+/* Buttons */
+.scan-btn,
+.close-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.scan-btn {
+  background: #27ae60;
+  color: white;
+}
+
+.scan-btn:disabled {
+  background: #8bcfa1;
+}
+
+.close-btn {
+  background: #e74c3c;
+  color: white;
+}
+
+.close-btn:hover {
+  background: #c0392b;
+}
+
+/* ----------- MOBILE OPTIMIZATIONS ----------- */
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 24px;
+  }
+
+  .subject-card {
+    padding: 15px;
+  }
+
+  .join-btn {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .modal-box {
+    padding: 16px;
+  }
+
+  .scan-btn,
+  .close-btn {
+    padding: 10px;
+    font-size: 15px;
+  }
+}
+
+/* Centered error popup overlay */
+.error-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* On top of everything */
+}
+
+/* Error message box */
+.error-box {
+  background: rgb(255, 255, 255);
+  padding: 20px 28px;
+  border-radius: 14px;
+  text-align: center;
+  max-width: 300px;
+  font-size: 18px;
+  animation: fadeIn 0.25s ease;
+}
+
+.error-box p {
+  color: #d73d2c;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.error-box button {
+  padding: 10px 20px;
+  background: #0e84d3;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+.error-box button:hover {
+  background: #3d8290;
+}
